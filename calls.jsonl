@@ -1,0 +1,8 @@
+{"time": "2026-12-22T17:30:20+02:00", "tool": "GET /", "args": {}, "status": "refused: no token"}
+{"time": "2026-12-22T17:30:28+02:00", "tool": "identify", "args": {}, "status": "ok"}
+{"time": "2026-12-22T17:30:28+02:00", "tool": "get_reading_list", "args": {"topic": "all"}, "status": "ok"}
+{"time": "2026-12-22T17:30:40+02:00", "tool": "POST /mcp", "args": {}, "status": "refused: no token"}
+{"time": "2026-12-22T17:30:40+02:00", "tool": "find_definition", "args": {"term": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (5000 chars)"}, "status": "rejected: 1 validation error for find_definitionArguments term String should have at most 60 characters [type=string_too_long] For further information visit https://error"}
+{"time": "2026-12-22T17:31:00+02:00", "tool": "suggest_meeting", "args": {"day": "2026-12-29", "start": "10:00", "topic": "Exam prep"}, "status": "ok"}
+{"time": "2026-12-22T17:31:08+02:00", "tool": "suggest_meeting", "args": {"topic": "Questions on the reading list", "day": "2026-12-30", "start": "16:00", "minutes": "30"}, "status": "ok"}
+{"time": "2026-12-22T17:31:52+02:00", "tool": "GET /mcp", "args": {}, "status": "refused: no token"}

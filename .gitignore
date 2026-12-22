@@ -4,5 +4,4 @@ __pycache__/
 *.log
 cloudflared
 cloudflared.exe
-state-*/
 .DS_Store

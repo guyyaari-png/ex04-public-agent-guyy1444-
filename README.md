@@ -2,9 +2,7 @@
 
 **קוד קבוצה:** `guyy1444` · **הגשה:** יחיד · **קורס:** סוכני AI ו-Vibe Coding, שיעור 9 (ד״ר יורם סגל)
 
-> **סטטוס: טיוטה.** החלקים המסומנים ב-⏳ עוד לא בוצעו. השרת והשומרים נבדקו מקומית בלבד, עדיין לא דרך מנהרה.
-
-> **עבודת יחיד:** אין מחשב של שותף. את השותף משחק סוכן שני על אותו מחשב (`statistics-agent`, דלת 8001). זה מדגים קריאה בשני הכיוונים, אבל לא שני מחשבים נפרדים.
+> **עבודת יחיד:** אין מחשב של שותף. את השותף משחק סוכן שני על אותו מחשב (`statistics-agent`). זה מדגים קריאה בשני הכיוונים, אבל לא שני מחשבים נפרדים.
 
 ## הרצה
 ```bash
@@ -39,15 +37,38 @@ cloudflared tunnel --url http://127.0.0.1:8000
 ## שלושה לקוחות
 | לקוח | איך הטוקן עובר | נבדק |
 |---|---|---|
-| Claude Code | `claude mcp add --transport http partner-agent <URL>/mcp --header "Authorization: Bearer <token>"`, או `server/client.mcp.json` | מקומית ✅ |
-| agy 1.5.4 | `agy mcp add --header "Authorization: Bearer <token>" partner-agent <URL>/mcp`. הכותרת נשלחת, ולכן אין צורך בגשר mcp-remote | מקומית ✅ |
+| Claude Code | `claude mcp add --transport http partner-agent <URL>/mcp --header "Authorization: Bearer <token>"`, או `server/client.mcp.json` | דרך המנהרה ✅ |
+| agy 1.5.4 | `agy mcp add --header "Authorization: Bearer <token>" partner-agent <URL>/mcp`. הכותרת נשלחת, ולכן אין צורך בגשר mcp-remote | דרך המנהרה ✅ |
 | Codex CLI | `bearer_token_env_var` ב-`~/.codex/config.toml` | לא נבדק, לא מותקן |
 
 ב-agy אפשר להימנע מ-`--dangerously-skip-permissions` ולאשר רק את השרת הזה:
 `--settings '{"permissions":{"allow":["mcp(partner-agent/*)","mcp(partner-agent)"]}}'`
 
-## כתובת, תאריך ומבחן כיבוי
-⏳
+## כתובת ותאריך
+`https://pst-democrats-agreed-florida.trycloudflare.com/mcp`, ‏22-12-2026, ‏17:24 עד 17:31. הכתובת סגורה.
+
+כתובת שנייה שביקשתי לא התפרסמה ב-DNS גם אחרי כמה דקות. לכן שני הסוכנים ישבו מאחורי אותה כתובת **בזה אחר זה**, ולא במקביל:
+
+| שעה | מי קרא | למי | ראיה |
+|---|---|---|---|
+| 17:27 | Claude Code | `statistics-agent` | [פלט](evidence/1-claude-calls-statistics.txt), [יומן](state-statistics/calls.jsonl) |
+| 17:30 | agy | `psychology-agent` | [פלט](evidence/2-agy-calls-psychology.txt), [יומן](calls.jsonl) |
+
+הדחיות `GET /mcp ... no token` ביומן הסטטיסטיקה הן בדיקות זמינות שלי, לא התקפות.
+
+![agy קורא לכלי](screens/1-partner-calls-tool.jpg)
+![סירוב בלי טוקן](screens/2-refused-without-token.jpg)
+
+שתי התמונות האלה הן הצגה של פלט שנשמר בקובץ, ולא צילום של חלון הטרמינל.
+
+## מבחן כיבוי
+ב-17:31 סגרתי את `cloudflared`. השרת במחשב המשיך לענות מקומית, אבל מבחוץ התקבל 530 / Error 1033:
+- **Claude Code** דיווח שהשרת לא זמין ונקב בשגיאה 1033.
+- **agy** דיווח רק שאין לו כלים של `partner-agent`, בלי לציין את הסיבה.
+
+באותו יום המחשב גם עבר מעצמו מהנקודה החמה לרשת Wi-Fi שחוסמת את פורט 7844, והקריאה נקטעה באמצע. כשחזר לנקודה החמה, המנהרה התחברה שוב באותה כתובת.
+
+![אחרי הסגירה](screens/3-tunnel-closed.jpg)
 
 ## רפלקציה
 ⏳

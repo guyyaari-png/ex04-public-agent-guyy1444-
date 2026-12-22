@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":1,"result":{"content":[{"text":"Error executing tool find_definition: 1 validation error for find_definitionArguments\nterm\n  String should have at most 60 characters [type=string_too_long]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long","type":"text"}],"isError":true}} [200]

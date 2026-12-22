@@ -1,0 +1,3 @@
+I don't have any `partner-agent` tools available in this session (none are registered in my tool list, and the workspace directory is empty), so I can't call them.
+
+Directly, I'm Antigravity, an AI assistant created by Google DeepMind. If you expect a `partner-agent` MCP server or plugin to be connected here, please check that it's configured and enabled for this session and try again.

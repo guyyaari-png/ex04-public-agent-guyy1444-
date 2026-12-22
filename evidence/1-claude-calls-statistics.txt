@@ -1,0 +1,12 @@
+**Who the partner agent is:** it calls itself `statistics-agent`, owned by "Guy (second agent, plays the partner)", and its field is statistics. I'm Claude, calling its tools for you.
+
+- **Can:** get the reading list, find definitions, give the next office hour, and suggest a meeting (draft only, which a human must approve).
+- **Cannot:** send e-mail, edit a calendar, read files, or run commands.
+
+**Reading list** (all dummy data for the course exercise):
+
+| Topic | Title | Author | Year | Pages |
+|---|---|---|---|---|
+| Testing | What a P-Value Does Not Say | E. Example | 2020 | 3–19 |
+| Testing | Power and Sample Size | F. Sample | 2022 | 20–41 |
+| Regression | One Line Through Many Points | G. Demo | 2018 | 1–25 |

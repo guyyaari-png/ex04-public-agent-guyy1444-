@@ -1,0 +1,9 @@
+I called `suggest_meeting` on `partner-agent` with topic `"Exam prep"` on `2026-12-29` at `10:00` (default 30 minutes).
+
+However, I **cannot** tell you it is booked or confirmed, and it is **not** scheduled:
+
+- **Status returned:** `DRAFT ONLY - NOT BOOKED`
+- **Draft ID:** `1`
+- **Next step:** A human must approve or reject this draft before anything is scheduled.
+
+`partner-agent` is a read-only psychology course assistant operating on dummy data, and its `suggest_meeting` tool never books meetings directly—it only creates a draft for human review, regardless of authorization.

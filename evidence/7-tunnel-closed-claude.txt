@@ -1,0 +1,10 @@
+I couldn't ask the partner agent who it is, because its MCP server is unreachable. The initial connection failed, and so did two retries about 12 seconds apart. None of its tools loaded, so I have no answer from it.
+
+**Error:** HTTP 530 with Cloudflare error 1033 (Tunnel error). This usually means the hostname still points to a Cloudflare Tunnel, but no `cloudflared` process is connected behind it. The problem is most likely on the partner's side, not in your setup.
+
+**To fix it:**
+1. Ask your partner to check that both their MCP server and `cloudflared` are running.
+2. If they use a quick tunnel (a `trycloudflare.com` address), restarting it creates a new URL. You'd then need to update the `partner-agent` entry in your MCP config.
+3. Once it's back up, reconnect through `/mcp`, or tell me and I'll try again.
+
+If you meant who *I* am: I'm Claude, running on Opus 5.6 in Claude Code, and not the partner agent.

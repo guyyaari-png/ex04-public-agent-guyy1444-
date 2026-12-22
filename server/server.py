@@ -42,7 +42,7 @@ AGENT = os.environ.get("AGENT", "psychology")
 if AGENT not in AGENTS:
     raise SystemExit(f"AGENT must be one of: {', '.join(AGENTS)}")
 CONFIG = AGENTS[AGENT]
-PORT = CONFIG["port"]
+PORT = int(os.environ.get("PORT", CONFIG["port"]))
 STATE_DIR = Path(os.environ.get("STATE_DIR", CONFIG["state"]))
 CALLS_LOG = STATE_DIR / "calls.jsonl"
 PENDING = STATE_DIR / "pending.md"
