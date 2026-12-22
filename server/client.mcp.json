@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "partner-agent": {
+      "type": "http",
+      "url": "${PARTNER_URL}",
+      "headers": { "Authorization": "Bearer ${AGENT_TOKEN}" }
+    }
+  }
+}

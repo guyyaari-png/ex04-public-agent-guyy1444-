@@ -1,0 +1,2 @@
+# uv run server.py installs this by itself (see the header of server.py)
+mcp[cli]>=2.3,<3
